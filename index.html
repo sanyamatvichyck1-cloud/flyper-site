@@ -550,7 +550,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
         </div>
         <ul class="hero-trust">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Запуск через Flyper Loader</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ключ в кабинете и на Gmail</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ключ в личном кабинете</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Понятные условия и поддержка</li>
         </ul>
       </div>
@@ -639,7 +639,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
         <div class="step reveal">
           <span class="num">2</span>
           <h3>Получи ключ и открой Loader</h3>
-          <p>После оформления заказа ключ доступа автоматически приходит на указанный Gmail — его нужно ввести в окне входа Flyper Loader.</p>
+          <p>После оформления заказа ключ доступа сразу появляется в личном кабинете и привязывается к аккаунту — его можно ввести в окне входа Flyper Loader или войти по самому аккаунту.</p>
         </div>
         <div class="step reveal">
           <span class="num">3</span>
@@ -752,15 +752,15 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       <div class="faq-list">
         <details class="faq-item reveal">
           <summary>Как получить ключ после оплаты?<span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="faq-body"><p>После оформления заказа ключ генерируется автоматически и приходит на указанный Gmail. Ключ вводится в окне входа Flyper Loader — после активации открывается библиотека с RustMe.</p></div>
+          <div class="faq-body"><p>После оформления заказа ключ генерируется автоматически и сразу появляется в личном кабинете. Ключ вводится в окне входа Flyper Loader или используется вход по аккаунту — после активации открывается библиотека с RustMe.</p></div>
         </details>
         <details class="faq-item reveal">
           <summary>Нужна ли регистрация на сайте?<span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="faq-body"><p>Да, зарегистрируйся по Gmail и задай пароль. Gmail подтверждается кодом из письма, после чего открывается личный кабинет с заказами и ключами.</p></div>
+          <div class="faq-body"><p>Да, укажи email, ник и пароль при регистрации — аккаунт создаётся сразу, без подтверждения почты. После входа открывается личный кабинет с заказами и ключами.</p></div>
         </details>
         <details class="faq-item reveal">
           <summary>Где посмотреть ключ после заказа?<span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="faq-body"><p>Ключ сразу появляется в разделе «Мои заказы» личного кабинета и отправляется на Gmail аккаунта, если Gmail настроен на сервере.</p></div>
+          <div class="faq-body"><p>Ключ сразу появляется в разделе «Мои заказы» личного кабинета и остаётся привязанным к аккаунту.</p></div>
         </details>
         <details class="faq-item reveal">
           <summary>Где скачать лоадер?<span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
@@ -843,7 +843,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     <div class="modal-head">
       <div>
         <h2 id="modalTitle">Оформление заказа</h2>
-        <p>Выбери срок — ключ придёт на Gmail аккаунта и появится в кабинете</p>
+        <p>Выбери срок — ключ сразу появится в кабинете и привяжется к аккаунту</p>
       </div>
       <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть окно заказа">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -858,9 +858,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
         </div>
         <form id="orderForm" novalidate>
           <div class="field">
-            <label for="contactInput">Gmail для получения ключа</label>
-            <input id="contactInput" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@gmail.com" aria-describedby="contactHint" readonly>
-            <p class="hint" id="contactHint">Ключ доступа сгенерируется автоматически и придёт на Gmail твоего аккаунта.</p>
+            <label for="contactInput">Email аккаунта</label>
+            <input id="contactInput" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@mail.ru" aria-describedby="contactHint" readonly>
+            <p class="hint" id="contactHint">Ключ доступа сгенерируется автоматически и сохранится в личном кабинете.</p>
           </div>
           <div class="field">
             <label for="nickInput">Ник в RustMe <span style="color:#8e81aa;font-weight:400">(необязательно)</span></label>
@@ -877,9 +877,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
         <div class="success">
           <div class="success-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
           <h3>Заказ оформлен</h3>
-          <p id="successText">Ключ доступа сгенерирован и отправлен на Gmail аккаунта.</p>
+          <p id="successText">Ключ доступа сгенерирован и сохранён в кабинете.</p>
           <div class="order-card" id="orderCard"></div>
-          <div class="demo-flag" id="demoFlag">Демо-режим: Gmail не настроен — ключ сгенерирован локально и показан только здесь.</div>
+          <div class="demo-flag" id="demoFlag">Ключ сохранён в кабинете и готов к использованию в лоадере.</div>
           <div class="success-actions">
             <button class="btn btn-ghost btn-block" id="copyOrder" type="button">Скопировать заявку</button>
             <button class="btn btn-primary btn-block" id="doneOrder" type="button">Готово</button>
@@ -894,7 +894,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     <div class="modal-head">
       <div>
         <h2 id="authTitle">Личный кабинет</h2>
-        <p id="authSubtitle">Войди или создай аккаунт по Gmail</p>
+        <p id="authSubtitle">Войди или создай аккаунт на сайте</p>
       </div>
       <button class="modal-close" id="authClose" type="button" aria-label="Закрыть окно входа">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -908,8 +908,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       <div id="loginPane">
         <form id="loginForm" novalidate>
           <div class="field">
-            <label for="loginEmail">Gmail</label>
-            <input id="loginEmail" name="loginEmail" type="email" autocomplete="email" inputmode="email" placeholder="name@gmail.com">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" name="loginEmail" type="email" autocomplete="email" inputmode="email" placeholder="name@mail.ru">
           </div>
           <div class="field">
             <label for="loginPassword">Пароль</label>
@@ -923,8 +923,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       <div id="registerPane" hidden>
         <form id="registerForm" novalidate>
           <div class="field">
-            <label for="regEmail">Gmail</label>
-            <input id="regEmail" name="regEmail" type="email" autocomplete="email" inputmode="email" placeholder="name@gmail.com">
+            <label for="regEmail">Email</label>
+            <input id="regEmail" name="regEmail" type="email" autocomplete="email" inputmode="email" placeholder="name@mail.ru">
           </div>
           <div class="field">
             <label for="regNick">Ник в RustMe <span style="color:#8e81aa;font-weight:400">(необязательно)</span></label>
@@ -939,22 +939,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
             <input id="regPassword2" name="regPassword2" type="password" autocomplete="new-password" placeholder="Ещё раз">
           </div>
           <p class="form-error" id="registerError" role="alert"></p>
-          <button class="btn btn-primary btn-block" id="registerSubmit" type="submit">Получить код на Gmail</button>
+          <button class="btn btn-primary btn-block" id="registerSubmit" type="submit">Создать аккаунт</button>
         </form>
         <p class="auth-back">Уже есть аккаунт? <button class="link-btn" id="toLogin" type="button">Войти</button></p>
-      </div>
-      <div id="registerCodePane" hidden>
-        <div class="auth-demo" id="registerDemo" hidden></div>
-        <p class="auth-hint" id="registerCodeHint"></p>
-        <form id="registerCodeForm" novalidate>
-          <div class="field">
-            <label for="regCode">Код из письма</label>
-            <input class="code-input" id="regCode" name="regCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
-          </div>
-          <p class="form-error" id="regCodeError" role="alert"></p>
-          <button class="btn btn-primary btn-block" id="regCodeSubmit" type="submit">Подтвердить и войти</button>
-        </form>
-        <p class="auth-back"><button class="link-btn" id="regResend" type="button">Отправить код ещё раз</button> · <button class="link-btn" id="regBack" type="button">Назад</button></p>
       </div>
     </div>
   </div>
@@ -986,7 +973,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
           <div class="cab-stats">
             <div class="cab-stat"><small>Заказов</small><b id="statOrders">0</b></div>
             <div class="cab-stat"><small>Ключей доступа</small><b id="statKeys">0</b></div>
-            <div class="cab-stat"><small>Gmail аккаунта</small><span id="statEmail">—</span></div>
+            <div class="cab-stat"><small>Email аккаунта</small><span id="statEmail">—</span></div>
           </div>
           <div class="cab-card">
             <div class="cab-card-head"><h3>Последний заказ</h3><span class="status-badge" id="latestBadge"><i></i>Активен</span></div>
@@ -1003,12 +990,12 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
         </div>
         <div class="cab-pane" id="cab-orders">
           <h2 class="cab-title">Мои заказы</h2>
-          <p class="cab-sub">Все ключи доступа, оформленные на этот Gmail.</p>
+          <p class="cab-sub">Все ключи доступа, оформленные на этот аккаунт.</p>
           <div id="cabOrdersList"></div>
         </div>
         <div class="cab-pane" id="cab-redeem">
           <h2 class="cab-title">Активировать ключ</h2>
-          <p class="cab-sub">Если ключ уже есть на руках и привязан к этому Gmail, добавь его в кабинет.</p>
+          <p class="cab-sub">Если ключ уже есть на руках и привязан к этому аккаунту, добавь его в кабинет.</p>
           <div class="cab-card">
             <form id="redeemForm" novalidate>
               <div class="field">
@@ -1030,7 +1017,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
                 <input id="profileNick" name="profileNick" type="text" maxlength="32" autocomplete="nickname" placeholder="Твой никнейм">
               </div>
               <div class="field">
-                <label for="profileEmail">Gmail</label>
+                <label for="profileEmail">Email</label>
                 <input id="profileEmail" name="profileEmail" type="email" readonly>
               </div>
               <p class="form-error" id="profileError" role="alert"></p>
@@ -1038,7 +1025,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
             </form>
           </div>
           <div class="profile-grid">
-            <div class="profile-cell"><small>Статус аккаунта</small><b>Gmail подтверждён</b></div>
+            <div class="profile-cell"><small>Статус аккаунта</small><b>Аккаунт активен</b></div>
             <div class="profile-cell"><small>Вход в Flyper Loader</small><b>По ключу доступа</b></div>
           </div>
         </div>
@@ -1251,25 +1238,23 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     state.authTab = name;
     var login = $('#loginPane');
     var reg = $('#registerPane');
-    var code = $('#registerCodePane');
     if (login) login.hidden = name !== 'login';
     if (reg) reg.hidden = name !== 'register';
-    if (code) code.hidden = name !== 'code';
     var tabs = $('#authTabs');
-    if (tabs) tabs.hidden = name === 'code';
+    if (tabs) tabs.hidden = false;
     var tabLogin = $('#tabLogin');
     var tabRegister = $('#tabRegister');
     if (tabLogin) { tabLogin.classList.toggle('active', name === 'login'); tabLogin.setAttribute('aria-selected', name === 'login' ? 'true' : 'false'); }
     if (tabRegister) { tabRegister.classList.toggle('active', name === 'register'); tabRegister.setAttribute('aria-selected', name === 'register' ? 'true' : 'false'); }
     var subtitle = $('#authSubtitle');
     if (subtitle) {
-      subtitle.textContent = name === 'code'
-        ? 'Введи код подтверждения из письма на Gmail'
-        : (name === 'register' ? 'Создай аккаунт по Gmail — это подтвердит почту' : 'Войди в аккаунт по Gmail и паролю');
+      subtitle.textContent = name === 'register'
+        ? 'Создай аккаунт на сайте — email, ник и пароль'
+        : 'Войди в аккаунт по email и паролю';
     }
     var title = $('#authTitle');
-    if (title) title.textContent = name === 'register' ? 'Регистрация' : (name === 'code' ? 'Подтверждение Gmail' : 'Вход в личный кабинет');
-    var errs = ['loginError', 'registerError', 'regCodeError'];
+    if (title) title.textContent = name === 'register' ? 'Регистрация' : 'Вход в личный кабинет';
+    var errs = ['loginError', 'registerError'];
     errs.forEach(function (id) { var el = $('#' + id); if (el) el.textContent = ''; });
   }
 
@@ -1389,7 +1374,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
         bindKeyCopy(latestBody);
         if (badge) badge.hidden = false;
       } else {
-        latestBody.innerHTML = '<div class="cab-empty" style="padding:18px"><b>Заказов пока нет</b><p>Выбери тариф — ключ появится здесь и придёт на Gmail.</p><button class="btn btn-primary btn-small" id="cabBuyInline" type="button">Купить тариф</button></div>';
+        latestBody.innerHTML = '<div class="cab-empty" style="padding:18px"><b>Заказов пока нет</b><p>Выбери тариф — ключ появится здесь и привяжется к аккаунту.</p><button class="btn btn-primary btn-small" id="cabBuyInline" type="button">Купить тариф</button></div>';
         if (badge) badge.hidden = true;
         var inline = $('#cabBuyInline');
         if (inline) inline.addEventListener('click', function () { closeCabinet(); openCheckout('7d', document.body); });
@@ -1409,7 +1394,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
             '<div class="order-item-top"><div><b>' + esc(planLabel(o)) + '</b><small>Заказ ' + esc(o.id) + ' · ' + esc(formatDate(o.createdAt)) + '</small></div>' +
             '<span class="status-badge"><i></i>' + esc(o.status || 'Активен') + '</span></div>' +
             (o.key ? keyBoxHtml(o.key) : '') +
-            '<div class="order-meta">' + (o.price > 0 ? '<span>' + esc(formatRub(o.price)) + '</span>' : '<span>Привязан к Gmail</span>') +
+            '<div class="order-meta">' + (o.price > 0 ? '<span>' + esc(formatRub(o.price)) + '</span>' : '<span>Привязан к аккаунту</span>') +
             (o.nick ? '<span>Ник: ' + esc(o.nick) + '</span>' : '') + '</div></div>';
         });
         list.innerHTML = html;
@@ -1513,7 +1498,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       ['Номер заказа', order.id],
       ['Тариф', order.planName + ' · ' + order.days + ' дн.'],
       ['К оплате', formatRub(order.price) + ' (' + order.perDay + ' ₽/день)'],
-      ['Gmail', order.contact]
+      ['Аккаунт', order.contact]
     ];
     if (order.key) rows.push(['Ключ доступа', order.key]);
     if (order.nick) rows.push(['Ник в RustMe', order.nick]);
@@ -1573,8 +1558,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     try {
       var data = await apiPost('/shop/order', { orderId: order.id, plan: state.plan, email: value, nick: order.nick }, true);
       order.id = data.orderId || order.id;
-      order.mode = data.mode === 'gmail' ? 'gmail' : 'demo';
-      order.key = data.demoKey || '';
+      order.mode = 'account';
+      order.key = data.key || data.demoKey || '';
       state.lastOrder = order;
       if (data.user) { state.user = data.user; updateAccountUI(); }
 
@@ -1582,11 +1567,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       var demoFlag = $('#demoFlag');
       var successText = $('#successText');
       if (successText) {
-        successText.textContent = order.mode === 'gmail'
-          ? 'Ключ доступа сгенерирован и отправлен на ' + order.contact + '. Проверь почту или кабинет.'
-          : 'Gmail на сервере пока не настроен — ключ сгенерирован локально. Он сохранён в кабинете.';
+        successText.textContent = 'Ключ доступа сгенерирован и сохранён в кабинете. При первом входе в лоадер он запомнит HWID твоего ПК.';
       }
-      if (demoFlag) demoFlag.hidden = order.mode === 'gmail';
+      if (demoFlag) demoFlag.hidden = true;
       var copyBtn = $('#copyOrder');
       if (copyBtn) copyBtn.textContent = order.key ? 'Скопировать ключ и заявку' : 'Скопировать заявку';
       var payBtn = $('#payOrder');
@@ -1622,7 +1605,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       'Номер: ' + order.id,
       'Тариф: ' + order.planName + ' (' + order.days + ' дн.)',
       'Сумма: ' + formatRub(order.price) + ' (' + order.perDay + ' ₽/день)',
-      'Gmail: ' + order.contact
+      'Аккаунт: ' + order.contact
     ];
     if (order.key) lines.push('Ключ доступа: ' + order.key);
     if (order.nick) lines.push('Ник в RustMe: ' + order.nick);
@@ -1665,8 +1648,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     var btn = $('#loginSubmit');
     var emailValue = email ? email.value.trim().toLowerCase() : '';
     var passwordValue = password ? password.value : '';
-    if (!/^[^\s@]+@(gmail|googlemail)\.com$/i.test(emailValue)) {
-      if (error) error.textContent = 'Укажи Gmail в формате name@gmail.com.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+      if (error) error.textContent = 'Укажи корректный email (например, name@mail.ru).';
       if (email) { email.setAttribute('aria-invalid', 'true'); email.focus(); }
       return;
     }
@@ -1690,40 +1673,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     }
   }
 
-  async function requestRegisterCode(email, nick, password, resend) {
-    var errEl = $('#registerError');
-    var codeErr = $('#regCodeError');
-    var btn = resend ? $('#regResend') : $('#registerSubmit');
-    if (errEl && state.authTab !== 'code') errEl.textContent = '';
-    if (codeErr) codeErr.textContent = '';
-    setBtnLoading(btn, true, 'Отправляем код…');
-    try {
-      var data = await apiPost('/account/register', { email: email, password: password, nick: nick });
-      state.reg = { email: email, nick: nick, password: password, token: data.registerToken || '', mode: data.mode || 'demo' };
-      showAuthPane('code');
-      var hint = $('#registerCodeHint');
-      if (hint) {
-        hint.textContent = data.mode === 'gmail'
-          ? 'Мы отправили 6-значный код на ' + (data.hint || 'Gmail').replace(/\*\*\*/, '***') + '. Введи его ниже, чтобы подтвердить регистрацию.'
-          : 'Демо-режим: Gmail на сервере не настроен, поэтому код показан прямо здесь.';
-      }
-      var demo = $('#registerDemo');
-      if (demo) {
-        if (data.mode === 'gmail') { demo.hidden = true; demo.innerHTML = ''; }
-        else { demo.hidden = false; demo.innerHTML = 'Демо-режим · код подтверждения: <b>' + esc(data.demoCode || '') + '</b>'; }
-      }
-      var codeInput = $('#regCode');
-      if (codeInput) { codeInput.value = ''; setTimeout(function () { codeInput.focus(); }, 40); }
-      if (resend) toast('Код отправлен ещё раз', 'ok');
-    } catch (err) {
-      var message = err.status === 0 ? 'сервер лоадера не запущен — запусти FlyperLoader.exe' : err.message;
-      if (state.authTab === 'code') { if (codeErr) codeErr.textContent = message; toast('Не удалось отправить код', 'err'); }
-      else { if (errEl) errEl.textContent = message; }
-    } finally {
-      setBtnLoading(btn, false);
-    }
-  }
-
   async function submitRegister(event) {
     event.preventDefault();
     var email = $('#regEmail');
@@ -1735,8 +1684,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     var nickValue = nick ? nick.value.trim() : '';
     var passValue = pass ? pass.value : '';
     var pass2Value = pass2 ? pass2.value : '';
-    if (!/^[^\s@]+@(gmail|googlemail)\.com$/i.test(emailValue)) {
-      if (error) error.textContent = 'Укажи Gmail в формате name@gmail.com.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+      if (error) error.textContent = 'Укажи корректный email (например, name@mail.ru).';
       if (email) { email.setAttribute('aria-invalid', 'true'); email.focus(); }
       return;
     }
@@ -1750,30 +1699,20 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       if (pass2) { pass2.setAttribute('aria-invalid', 'true'); pass2.focus(); }
       return;
     }
-    await requestRegisterCode(emailValue, nickValue, passValue, false);
-  }
-
-  async function submitRegisterCode(event) {
-    event.preventDefault();
-    var input = $('#regCode');
-    var error = $('#regCodeError');
-    var btn = $('#regCodeSubmit');
-    var code = input ? input.value.replace(/\D/g, '') : '';
-    if (!state.reg || code.length !== 6) {
-      if (error) error.textContent = 'Введи все 6 цифр из письма.';
-      if (input) { input.setAttribute('aria-invalid', 'true'); input.focus(); }
-      return;
-    }
     if (error) error.textContent = '';
-    setBtnLoading(btn, true, 'Проверяем код…');
+    var btn = $('#registerSubmit');
+    setBtnLoading(btn, true, 'Создаём аккаунт…');
     try {
-      var data = await apiPost('/account/register/verify', { email: state.reg.email, code: code, registerToken: state.reg.token });
+      var data = await apiPost('/account/register', { email: emailValue, password: passValue, nick: nickValue });
+      if (pass) pass.value = '';
+      if (pass2) pass2.value = '';
       state.reg = null;
       finishAuth(data.token, data.user);
+      toast('Аккаунт создан · теперь можно войти в лоадер', 'ok');
     } catch (err) {
-      var message = err.status === 0 ? 'сервер лоадера не запущен — запусти FlyperLoader.exe' : err.message;
+      var message = err.status === 0 ? 'сервер лоадера не запущен — запусти FlyperLoader.exe и попробуй снова' : err.message;
       if (error) error.textContent = message;
-      if (input) { input.setAttribute('aria-invalid', 'true'); input.focus(); }
+      if (err.status === 409 && email) { email.setAttribute('aria-invalid', 'true'); email.focus(); }
     } finally {
       setBtnLoading(btn, false);
     }
@@ -1963,15 +1902,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       var el = $('#' + id);
       if (el) el.addEventListener('input', function () { el.removeAttribute('aria-invalid'); var e = $('#registerError'); if (e) e.textContent = ''; });
     });
-    var regCodeForm = $('#registerCodeForm');
-    if (regCodeForm) regCodeForm.addEventListener('submit', submitRegisterCode);
-    var regCode = $('#regCode');
-    if (regCode) regCode.addEventListener('input', function () { regCode.value = regCode.value.replace(/\D/g, '').slice(0, 6); regCode.removeAttribute('aria-invalid'); var e = $('#regCodeError'); if (e) e.textContent = ''; });
-    var regResend = $('#regResend');
-    if (regResend) regResend.addEventListener('click', function () { if (state.reg) requestRegisterCode(state.reg.email, state.reg.nick, state.reg.password, true); });
-    var regBack = $('#regBack');
-    if (regBack) regBack.addEventListener('click', function () { state.reg = null; showAuthPane('register'); var e = $('#regEmail'); if (e) e.focus(); });
-
     var cabClose = $('#cabinetClose');
     if (cabClose) cabClose.addEventListener('click', closeCabinet);
     var cabModal = $('#cabinetModal');
