@@ -494,19 +494,34 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
 /* ===== Новогоднее обновление ===== */
 :root{--ny-gold:#ffd166;--ny-green:#3ddc84;--ny-red:#ff5d7a;--ny-ice:#9fe8ff}
 .ny-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
-.ny-garland{position:fixed;left:0;right:0;top:0;height:22px;pointer-events:none;z-index:45;overflow:hidden}
+.ny-garland{position:fixed;left:0;right:0;top:0;height:26px;pointer-events:none;z-index:45;overflow:hidden}
+.ny-garland::after{content:"";position:absolute;left:0;right:0;top:0;height:44px;background:linear-gradient(180deg,rgba(168,85,247,.16),transparent);pointer-events:none}
 .ny-garland svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ny-garland path{fill:none;stroke:rgba(214,190,255,.5);stroke-width:1.4;vector-effect:non-scaling-stroke}
-.ny-bulb{position:absolute;width:9px;height:12px;margin-left:-4.5px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 28%,#fff 0 12%,var(--c) 58%,rgba(0,0,0,.25) 100%);box-shadow:0 0 10px 2px var(--c),0 0 22px 4px var(--c);opacity:.92;animation:nyBlink 2.6s ease-in-out infinite}
-.ny-bulb::before{content:"";position:absolute;left:50%;top:-3px;width:4px;height:4px;margin-left:-2px;border-radius:1px;background:#2a1b4a}
-@keyframes nyBlink{0%,100%{opacity:.95;filter:brightness(1.15)}45%{opacity:.45;filter:brightness(.75)}}
-.ny-banner{display:flex;width:fit-content;max-width:100%;align-items:center;gap:10px;margin:10px 0 14px;padding:8px 15px 8px 11px;border-radius:999px;border:1px solid rgba(255,209,102,.45);background:linear-gradient(100deg,rgba(61,220,132,.16),rgba(168,85,247,.22) 45%,rgba(255,93,122,.18));box-shadow:0 0 26px rgba(168,85,247,.25),inset 0 1px 0 rgba(255,255,255,.12);color:#f6ecff;font-size:12.5px;font-weight:600;letter-spacing:.01em;position:relative;overflow:hidden;vertical-align:middle}
-.ny-banner b{font-weight:800;color:#ffe9a8}
-.ny-banner .ny-flake{font-size:15px;line-height:1;filter:drop-shadow(0 0 6px rgba(159,232,255,.8))}
-.ny-banner::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);animation:nyShine 4.2s ease-in-out infinite}
+.ny-garland path{fill:none;stroke:rgba(226,205,255,.55);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.ny-bulb{position:absolute;width:10px;height:14px;margin-left:-5px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 26%,#fff 0 14%,var(--c) 60%,rgba(0,0,0,.28) 100%);box-shadow:0 0 12px 3px var(--c),0 0 28px 7px var(--c);opacity:.95;animation:nyBlink 2.6s ease-in-out infinite}
+.ny-bulb::before{content:"";position:absolute;left:50%;top:-4px;width:4px;height:5px;margin-left:-2px;border-radius:1.5px;background:#2a1b4a}
+.ny-bulb.ny-orb{width:12px;height:12px;margin-left:-6px;border-radius:50%}
+.ny-bulb.ny-orb::before{top:-5px}
+@keyframes nyBlink{0%,100%{opacity:1;filter:brightness(1.18)}45%{opacity:.42;filter:brightness(.72)}}
+.ny-badge{position:relative;display:flex;width:fit-content;align-items:center;gap:11px;margin:12px 0 16px;padding:7px 14px 7px 8px;border-radius:16px;background:linear-gradient(100deg,rgba(24,14,48,.88),rgba(40,20,74,.74));box-shadow:0 10px 30px rgba(0,0,0,.38),0 0 30px rgba(168,85,247,.22);overflow:hidden;max-width:100%}
+.ny-badge::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:linear-gradient(110deg,#ffd166,#3ddc84 28%,#c084fc 58%,#ff5d7a 86%,#ffd166);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.85;pointer-events:none}
+.ny-badge::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.2),transparent);transform:skewX(-18deg);animation:nyShine 4.6s ease-in-out infinite;pointer-events:none}
+.ny-badge-ico{position:relative;display:grid;place-items:center;flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:radial-gradient(circle at 30% 25%,rgba(159,232,255,.5),rgba(88,28,135,.6) 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 16px rgba(159,232,255,.32)}
+.ny-badge-ico svg{width:20px;height:20px;color:#eaf9ff;filter:drop-shadow(0 0 4px rgba(159,232,255,.9));animation:nySpin 16s linear infinite}
+.ny-badge-text{position:relative;display:flex;flex-direction:column;gap:2px;line-height:1.2;min-width:0}
+.ny-badge-text b{font-size:13px;font-weight:800;color:#fff3c9;letter-spacing:.01em}
+.ny-badge-text small{font-size:11px;color:#cdbce8;font-weight:500}
+.ny-badge-year{position:relative;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;color:#0d0819;background:linear-gradient(120deg,#ffe08a,#ffd166);border-radius:7px;padding:3px 6px;box-shadow:0 0 14px rgba(255,209,102,.45);flex:0 0 auto}
+@keyframes nySpin{to{transform:rotate(360deg)}}
 @keyframes nyShine{0%,55%{left:-60%}100%{left:130%}}
+.ny-deco{position:absolute;color:#e8dcff;pointer-events:none;z-index:4;filter:drop-shadow(0 0 10px rgba(200,170,255,.35))}
+.ny-deco-1{width:112px;height:112px;right:-14px;top:-16px;opacity:.18;animation:nySpin 40s linear infinite}
+.ny-deco-2{width:64px;height:64px;left:-20px;bottom:10px;opacity:.16;animation:nySpin 30s linear infinite reverse}
+.ny-cta-flake{position:absolute;right:22px;top:14px;width:130px;height:130px;color:#fff;opacity:.08;pointer-events:none;animation:nySpin 46s linear infinite}
 .ny-cta-note{color:#ffe9a8 !important;font-weight:600}
-@media (prefers-reduced-motion:reduce){.ny-bulb{animation:none}.ny-banner::after{display:none}}
+.section-head .kicker::before{content:"❄ ";color:#9fe8ff;text-shadow:0 0 12px rgba(159,232,255,.75)}
+@media (max-width:700px){.ny-badge-year{display:none}.ny-deco-1{width:76px;height:76px}.ny-cta-flake{width:86px;height:86px}}
+@media (prefers-reduced-motion:reduce){.ny-bulb,.ny-badge-ico svg,.ny-deco,.ny-cta-flake{animation:none}.ny-badge::after{display:none}}
 </style>
 </head>
 <body>
@@ -519,6 +534,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.4a1.9 1.9 0 0 0 1.2-3.4 1.9 1.9 0 0 1 1.2-3.4H18a3 3 0 0 0 3-3.2A9 9 0 0 0 12 3z"/><circle cx="7.6" cy="11" r="1"/><circle cx="10.5" cy="7.2" r="1"/><circle cx="15" cy="7.8" r="1"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.5H11L10 21.5l9-11.5h-6.5L13 2.5z"/></symbol>
+    <symbol id="ny-flake" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M24 4v40M6.7 14l34.6 20M41.3 14 6.7 34"/><path d="M24 11l-4-4M24 11l4-4M24 37l-4 4M24 37l4 4"/><path d="M13 17.5l-1.5-5.5M13 17.5l5.5-1.5M35 30.5l1.5 5.5M35 30.5l-5.5 1.5M35 17.5l1.5-5.5M35 17.5l-5.5-1.5M13 30.5l-1.5 5.5M13 30.5l5.5 1.5"/></g></symbol>
     <linearGradient id="fbBg" x1="60" y1="40" x2="400" y2="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#33206F"/><stop offset=".55" stop-color="#1B1240"/><stop offset="1" stop-color="#0E0920"/></linearGradient>
     <linearGradient id="fbFg" x1="190" y1="100" x2="310" y2="350" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F3EBFF"/><stop offset=".45" stop-color="#C49DFF"/><stop offset="1" stop-color="#8A55FF"/></linearGradient>
     <linearGradient id="fbRim" x1="40" y1="40" x2="410" y2="410" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D3B4FF" stop-opacity=".9"/><stop offset="1" stop-color="#4C2C9E" stop-opacity=".2"/></linearGradient>
@@ -583,7 +599,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="pill"><i></i>Клиент для RustMe · обновление 1.0.4</span>
-        <div class="ny-banner" role="note"><span class="ny-flake" aria-hidden="true">❄</span><span><b>Новогоднее обновление</b> — снегопад, гирлянда и праздничное настроение 🎄</span></div>
+        <div class="ny-badge" role="note">
+          <span class="ny-badge-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#ny-flake"/></svg></span>
+          <span class="ny-badge-text"><b>Новогоднее обновление</b><small>снегопад · гирлянда · зимнее настроение</small></span>
+          <span class="ny-badge-year" aria-hidden="true">2026</span>
+        </div>
         <h1>Твой RustMe.<span>Твои правила.</span></h1>
         <p class="lead">Flyper — приватный клиент для RustMe с удобным запуском через Flyper Loader. Один ключ, быстрый вход и понятные условия — всё, чтобы сразу перейти к игре.</p>
         <div class="hero-actions">
@@ -605,6 +625,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       </div>
 
       <div class="hero-visual" aria-hidden="true">
+        <svg class="ny-deco ny-deco-1" aria-hidden="true"><use href="#ny-flake"/></svg>
+        <svg class="ny-deco ny-deco-2" aria-hidden="true"><use href="#ny-flake"/></svg>
         <div class="visual-glow"></div>
         <div class="preview-window">
           <div class="scene">
@@ -840,6 +862,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
   </section>
   <div class="wrap">
     <section class="cta-band reveal" aria-labelledby="ctaTitle">
+      <svg class="ny-cta-flake" aria-hidden="true"><use href="#ny-flake"/></svg>
       <div class="cta-inner">
         <div>
           <h2 id="ctaTitle">Готов почувствовать преимущество?</h2>
@@ -2504,23 +2527,24 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
 
     var g = document.getElementById('nyGarland');
     if (g) {
-      var cols = ['#ffd166', '#ff5d7a', '#3ddc84', '#9fe8ff', '#c084fc', '#ffa94d'];
-      var VBW = 1440, VBH = 22, repeats = 8, sag = 8, baseY = 3;
+      var cols = ['#ffd166', '#ff5d7a', '#3ddc84', '#9fe8ff', '#c084fc', '#ffa94d', '#f472b6'];
+      var VBW = 1440, VBH = 26, repeats = 7, sag = 10, baseY = 3;
       var seg = VBW / repeats, d = 'M0 ' + baseY;
       for (var x = 0; x < repeats; x++) {
         d += ' Q ' + (x * seg + seg / 2) + ' ' + (baseY + sag * 2) + ' ' + ((x + 1) * seg) + ' ' + baseY;
       }
       g.innerHTML = '<svg viewBox="0 0 ' + VBW + ' ' + VBH + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '"/></svg>';
-      var nb = Math.max(8, Math.min(22, Math.round(window.innerWidth / 80)));
+      var nb = Math.max(10, Math.min(28, Math.round(window.innerWidth / 56)));
       for (var i = 0; i < nb; i++) {
         var px = (i + 0.5) / nb;
         var py = baseY + sag * Math.abs(Math.sin(Math.PI * px * repeats));
         var b = document.createElement('span');
-        b.className = 'ny-bulb';
+        b.className = 'ny-bulb' + (i % 4 === 1 ? ' ny-orb' : '');
         b.style.left = (px * 100).toFixed(2) + '%';
         b.style.top = (py - 1).toFixed(1) + 'px';
         b.style.setProperty('--c', cols[i % cols.length]);
-        b.style.animationDelay = (-((i * 0.41) % 2.6)).toFixed(2) + 's';
+        b.style.animationDelay = (-((i * 0.37) % 2.9)).toFixed(2) + 's';
+        b.style.animationDuration = (2.3 + (i % 5) * 0.28).toFixed(2) + 's';
         g.appendChild(b);
       }
     }
@@ -2560,10 +2584,27 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       ctx.clearRect(0, 0, W, H);
       for (var i = 0; i < flakes.length; i++) {
         var f = flakes[i];
-        ctx.beginPath();
-        ctx.fillStyle = 'rgba(255,255,255,' + f.o.toFixed(2) + ')';
-        ctx.arc(f.x, f.y, f.r, 0, 6.2832);
-        ctx.fill();
+        if (f.r > 2.5) {
+          var len = f.r * 2.4;
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.a);
+          ctx.strokeStyle = 'rgba(255,255,255,' + Math.min(1, f.o + 0.15).toFixed(2) + ')';
+          ctx.lineWidth = Math.max(0.6, f.r * 0.32);
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(-len, 0); ctx.lineTo(len, 0);
+          ctx.moveTo(0, -len); ctx.lineTo(0, len);
+          ctx.moveTo(-len * 0.62, -len * 0.62); ctx.lineTo(len * 0.62, len * 0.62);
+          ctx.moveTo(-len * 0.62, len * 0.62); ctx.lineTo(len * 0.62, -len * 0.62);
+          ctx.stroke();
+          ctx.restore();
+        } else {
+          ctx.beginPath();
+          ctx.fillStyle = 'rgba(255,255,255,' + f.o.toFixed(2) + ')';
+          ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+          ctx.fill();
+        }
       }
     }
 
