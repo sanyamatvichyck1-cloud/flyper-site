@@ -279,10 +279,12 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
 .cplan small{display:block;margin-top:1px;color:#9e90ba;font-size:10.5px}
 .field{margin-bottom:14px}
 .field label{display:block;margin-bottom:6px;font-size:12.5px;font-weight:600;color:#cbbde5}
-.field input,.field textarea{width:100%;border-radius:12px;border:1px solid var(--line);background:rgba(15,9,29,.82);padding:12px 14px;font-size:14px;outline:0;transition:border-color .2s,box-shadow .2s}
-.field input{height:46px}
+.field input,.field textarea,.field select{width:100%;border-radius:12px;border:1px solid var(--line);background:rgba(15,9,29,.82);padding:12px 14px;font-size:14px;outline:0;transition:border-color .2s,box-shadow .2s}
+.field input,.field select{height:46px}
+.field select{padding:0 12px;color:var(--ink);cursor:pointer}
+.field select option{background:#120c24;color:var(--ink)}
 .field textarea{min-height:76px;resize:vertical}
-.field input:focus,.field textarea:focus{border-color:rgba(177,124,255,.72);box-shadow:0 0 0 3px rgba(139,92,246,.16)}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:rgba(177,124,255,.72);box-shadow:0 0 0 3px rgba(139,92,246,.16)}
 .field input[aria-invalid="true"]{border-color:rgba(255,107,157,.7);box-shadow:0 0 0 3px rgba(255,107,157,.12)}
 .field .hint{margin:5px 0 0;color:#8e81aa;font-size:11.5px}
 .form-error{margin:0 0 12px;min-height:18px;font-size:12.5px;color:#ff9fc2}
@@ -301,6 +303,30 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
 .order-card .r b{text-align:right;font-weight:600;word-break:break-word}
 .demo-flag{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:6px 11px;border-radius:9px;background:rgba(255,192,110,.09);border:1px solid rgba(255,192,110,.2);color:#ffd39a;font-size:11.5px;font-weight:600}
 .success-actions{display:flex;flex-direction:column;gap:9px}
+.modal.modal-admin{width:min(900px,100%)}
+.adm-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;border-radius:14px;background:rgba(15,9,29,.7);border:1px solid var(--line);margin-bottom:18px}
+.adm-card{padding:16px;border-radius:16px;border:1px solid var(--line);background:rgba(16,10,32,.72);margin-bottom:14px}
+.adm-card h3{margin:0 0 10px;font-size:14px;letter-spacing:-.01em}
+.adm-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:end}
+.adm-row .field{margin-bottom:0}
+.adm-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.adm-hint{margin:0 0 12px;color:#9d8fbc;font-size:12px;line-height:1.55}
+.adm-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.adm-table th,.adm-table td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.adm-table th{color:#9d8fbc;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.adm-table td{color:#e4d9f5}
+.adm-table code{font-family:var(--mono);font-size:11.5px;color:#f0e4ff;letter-spacing:.02em}
+.adm-table .adm-ops{display:flex;flex-wrap:wrap;gap:5px}
+.adm-mini{height:28px;padding:0 9px;border-radius:8px;border:1px solid var(--line-2);background:rgba(255,255,255,.05);color:#e9dcff;font-size:11px;font-weight:600}
+.adm-mini:hover{background:rgba(168,85,247,.24);color:#fff}
+.adm-mini.danger{border-color:rgba(255,107,157,.4);color:#ffb3cc}
+.adm-wrap{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.adm-empty{padding:16px;text-align:center;color:#9d8fbc;font-size:12.5px}
+.adm-msg{min-height:18px;margin:4px 0 0;font-size:12px;color:#b7a8d4}
+.adm-msg.ok{color:#8ff7c4}
+.adm-msg.err{color:#ff9fc2}
+.adm-pre{padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(8,5,16,.8);font-family:var(--mono);font-size:12px;line-height:1.6;color:#e9dcff;white-space:pre-wrap;word-break:break-all;min-height:44px}
+@media (max-width:600px){.adm-row{grid-template-columns:1fr}.adm-table{font-size:11.5px}}
 
 .account-pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 5px;border-radius:999px;border:1px solid var(--line-2);background:rgba(30,19,56,.72);color:#f3e9ff;font-size:13px;font-weight:700;transition:border-color .2s,background .2s}
 .account-pill:hover{border-color:rgba(216,180,254,.6);background:rgba(48,29,88,.82)}
@@ -510,6 +536,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-actions">
+      <button class="btn btn-ghost btn-small" id="adminOpenBtn" type="button" hidden>Админка</button>
       <button class="btn btn-ghost btn-small" id="loginOpenBtn" type="button">Войти</button>
       <button class="account-pill" id="accountOpenBtn" type="button" hidden title="Личный кабинет">
         <span class="acc-avatar" id="navAvatar">F</span><span class="acc-name" id="navNick">Кабинет</span>
@@ -524,6 +551,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       <a href="#download">Скачать лоадер</a>
       <a href="#pricing">Тарифы</a>
       <a href="#faq">FAQ</a>
+      <button class="btn btn-ghost" id="mobileAdminBtn" type="button" hidden>Админка</button>
       <button class="btn btn-ghost" id="mobileAuthBtn" type="button">Войти / Регистрация</button>
       <button class="btn btn-primary js-buy" data-plan="7d" type="button">Купить Flyper</button>
     </nav>
@@ -1019,6 +1047,58 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
   </div>
 </div>
 
+<div class="modal-backdrop" id="adminModal" hidden>
+  <div class="modal modal-admin" role="dialog" aria-modal="true" aria-labelledby="admTitle" tabindex="-1">
+    <div class="modal-head">
+      <div>
+        <h2 id="admTitle">Админ-панель</h2>
+        <p>Доступ только с твоего IP · цены, ключи, аккаунты</p>
+      </div>
+      <button class="modal-close" id="admClose" type="button" aria-label="Закрыть админ-панель">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="adm-tabs" role="tablist" aria-label="Разделы админ-панели">
+        <button class="auth-tab js-adm-tab active" data-adm-tab="prices" type="button" role="tab" aria-selected="true">Цены</button>
+        <button class="auth-tab js-adm-tab" data-adm-tab="keys" type="button" role="tab" aria-selected="false">Ключи</button>
+        <button class="auth-tab js-adm-tab" data-adm-tab="accounts" type="button" role="tab" aria-selected="false">Аккаунты</button>
+      </div>
+      <div id="admPane-prices">
+        <p class="adm-hint">Цены сразу применяются на сайте и в оформлении заказов.</p>
+        <div class="adm-card"><h3>Тарифы</h3><div id="admPlans"></div></div>
+        <p class="adm-msg" id="admPlansMsg"></p>
+        <div class="adm-actions"><button class="btn btn-primary" id="admPlansSave" type="button">Сохранить цены</button><button class="btn btn-ghost" id="admPlansReload" type="button">Сбросить</button></div>
+      </div>
+      <div id="admPane-keys" hidden>
+        <div class="adm-card">
+          <h3>Создать ключи</h3>
+          <div class="adm-row">
+            <div class="field"><label for="admKeyPlan">Тариф</label><select id="admKeyPlan"><option value="3d">3 дня</option><option value="7d">7 дней</option><option value="30d">30 дней</option><option value="manual">Ручной</option></select></div>
+            <div class="field"><label for="admKeyDays">Дней</label><input id="admKeyDays" type="number" min="1" max="3650" value="7"></div>
+            <div class="field"><label for="admKeyPrice">Цена, ₽</label><input id="admKeyPrice" type="number" min="0" max="1000000" value="0"></div>
+          </div>
+          <div class="adm-row" style="margin-top:10px">
+            <div class="field"><label for="admKeyCount">Сколько</label><input id="admKeyCount" type="number" min="1" max="100" value="1"></div>
+            <div class="field"><label for="admKeyOwner">Логин владельца (необязательно)</label><input id="admKeyOwner" type="text" placeholder="например GhostKillers"></div>
+            <div class="field"><label for="admKeyLabel">Подпись</label><input id="admKeyLabel" type="text" placeholder="например Промокод"></div>
+          </div>
+          <div class="adm-actions"><button class="btn btn-primary" id="admKeyCreate" type="button">Создать</button><button class="btn btn-ghost" id="admKeyReload" type="button">Обновить список</button></div>
+          <p class="adm-msg" id="admKeyMsg"></p>
+          <div class="adm-pre" id="admKeyOut" hidden></div>
+        </div>
+        <div class="adm-card"><h3>Все ключи</h3><div class="adm-wrap" id="admKeysTable"><div class="adm-empty">Загрузка…</div></div></div>
+      </div>
+      <div id="admPane-accounts" hidden>
+        <p class="adm-hint">Аккаунты, заказы и HWID-привязки.</p>
+        <div class="adm-actions" style="margin:0 0 12px"><button class="btn btn-ghost btn-small" id="admAccReload" type="button">Обновить</button></div>
+        <p class="adm-msg" id="admAccMsg"></p>
+        <div class="adm-card"><div class="adm-wrap" id="admAccTable"><div class="adm-empty">Загрузка…</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
 
 <script>
@@ -1049,7 +1129,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     user: null,
     pendingPlan: null,
     reg: null,
-    authTab: 'login'
+    authTab: 'login',
+    admin: { allowed: false, plans: null, keys: [], accounts: [], tab: 'prices' }
   };
 
   function storageGet(key) {
@@ -1103,6 +1184,358 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
 
   function formatRub(n) {
     return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+  }
+
+  function plansObjFromList(list) {
+    var out = {};
+    (list || []).forEach(function (p) { if (p && p.key) out[p.key] = p; });
+    return out;
+  }
+
+  function applyPlans(list) {
+    if (!Array.isArray(list)) return;
+    list.forEach(function (p) {
+      if (!p || !PLANS[p.key]) return;
+      var cur = PLANS[p.key];
+      var name = p.name ? String(p.name) : cur.name;
+      var days = Number(p.days) || cur.days;
+      var price = Number.isFinite(Number(p.price)) ? Number(p.price) : cur.price;
+      var perDay = Number.isFinite(Number(p.perDay)) ? Number(p.perDay) : Math.round(price / Math.max(1, days));
+      PLANS[p.key] = { name: name, days: days, price: price, perDay: perDay };
+      $$('.plan[data-plan="' + p.key + '"]').forEach(function (card) {
+        var nameEl = $('.plan-name', card);
+        if (nameEl) nameEl.textContent = name;
+        var priceEl = $('.plan-price strong', card);
+        if (priceEl) priceEl.textContent = String(price).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        var perEl = $('.plan-per b', card);
+        if (perEl) perEl.textContent = perDay + ' ₽';
+        var buyEl = $('.js-buy', card);
+        if (buyEl) buyEl.textContent = 'Купить на ' + name;
+      });
+      $$('.cplan[data-plan="' + p.key + '"]').forEach(function (btn) {
+        var b = $('b', btn);
+        if (b) b.textContent = name;
+        var sp = $('span', btn);
+        if (sp) sp.textContent = formatRub(price);
+        var sm = $('small', btn);
+        if (sm) sm.textContent = perDay + ' ₽ в день';
+      });
+    });
+    updatePlanUI();
+  }
+
+  async function apiGet(path) {
+    var res;
+    try {
+      res = await fetch(API_BASE + path, { cache: 'no-store' });
+    } catch (netErr) {
+      var offline = new Error('сервер недоступен — проверь подключение к интернету');
+      offline.status = 0;
+      throw offline;
+    }
+    var data = null;
+    try { data = await res.json(); } catch (parseErr) { data = null; }
+    if (!res.ok || !data || data.ok !== true) {
+      var err = new Error((data && data.error) || ('сервер ответил ошибкой ' + res.status));
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  async function loadPlans() {
+    try {
+      var data = await apiGet('/plans');
+      if (data && Array.isArray(data.plans)) applyPlans(data.plans);
+    } catch (e) { /* оставляем цены по умолчанию */ }
+  }
+
+  function admMsg(id, text, kind) {
+    var el = $('#' + id);
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'adm-msg' + (kind ? ' ' + kind : '');
+  }
+
+  function renderAdminPlans() {
+    var box = $('#admPlans');
+    if (!box) return;
+    var saved = state.admin.plans || {};
+    var html = '';
+    ['3d', '7d', '30d'].forEach(function (key) {
+      var p = saved[key] || PLANS[key];
+      html += '<div class="adm-row" style="margin-bottom:10px">' +
+        '<div class="field"><label for="admPlanName-' + key + '">Название · ' + key + '</label><input id="admPlanName-' + key + '" type="text" maxlength="24" value="' + esc(p.name) + '"></div>' +
+        '<div class="field"><label for="admPlanDays-' + key + '">Дней</label><input id="admPlanDays-' + key + '" type="number" min="1" max="3650" value="' + esc(p.days) + '"></div>' +
+        '<div class="field"><label for="admPlanPrice-' + key + '">Цена, ₽</label><input id="admPlanPrice-' + key + '" type="number" min="0" max="1000000" value="' + esc(p.price) + '"></div>' +
+      '</div>';
+    });
+    box.innerHTML = html;
+  }
+
+  async function saveAdminPlans() {
+    var plans = {};
+    var bad = '';
+    ['3d', '7d', '30d'].forEach(function (key) {
+      var nameEl = $('#admPlanName-' + key);
+      var daysEl = $('#admPlanDays-' + key);
+      var priceEl = $('#admPlanPrice-' + key);
+      var name = nameEl ? nameEl.value.trim() : '';
+      var days = daysEl ? Number(daysEl.value) : NaN;
+      var price = priceEl ? Number(priceEl.value) : NaN;
+      if (!name) bad = 'Укажи название тарифа.';
+      if (!Number.isFinite(days) || days < 1 || days > 3650 || Math.floor(days) !== days) bad = 'Срок должен быть целым числом от 1 до 3650.';
+      if (!Number.isFinite(price) || price < 0 || price > 1000000 || Math.floor(price) !== price) bad = 'Цена должна быть целым числом от 0 до 1 000 000.';
+      plans[key] = { name: name, days: days, price: price };
+    });
+    if (bad) { admMsg('admPlansMsg', bad, 'err'); return; }
+    var btn = $('#admPlansSave');
+    setBtnLoading(btn, true, 'Сохраняю…');
+    admMsg('admPlansMsg', '');
+    try {
+      var data = await apiPost('/admin/plans', { plans: plans });
+      state.admin.plans = plansObjFromList(data.plans);
+      applyPlans(data.plans);
+      renderAdminPlans();
+      admMsg('admPlansMsg', 'Цены сохранены — сайт уже показывает новые значения.', 'ok');
+      toast('Цены обновлены', 'ok');
+    } catch (e) {
+      admMsg('admPlansMsg', e.message, 'err');
+      toast(e.message, 'err');
+    } finally {
+      setBtnLoading(btn, false);
+    }
+  }
+
+  async function loadAdminStatus() {
+    try {
+      var data = await apiGet('/admin/status');
+      if (!data || data.admin !== true) return;
+      state.admin.allowed = true;
+      state.admin.adminIp = data.ip || '';
+      state.admin.plans = plansObjFromList(data.plans);
+      var btn = $('#adminOpenBtn'); if (btn) btn.hidden = false;
+      var mbtn = $('#mobileAdminBtn'); if (mbtn) mbtn.hidden = false;
+      if (window.location.hash === '#admin') setTimeout(openAdmin, 60);
+    } catch (e) { state.admin.allowed = false; }
+  }
+
+  function setAdmTab(tab) {
+    state.admin.tab = tab;
+    $$('.js-adm-tab').forEach(function (btn) {
+      var on = btn.getAttribute('data-adm-tab') === tab;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    ['prices', 'keys', 'accounts'].forEach(function (name) {
+      var pane = $('#admPane-' + name);
+      if (pane) pane.hidden = name !== tab;
+    });
+    if (tab === 'prices') renderAdminPlans();
+    else if (tab === 'keys') { syncAdminKeyForm(); loadAdminKeys(); }
+    else if (tab === 'accounts') loadAdminAccounts();
+  }
+
+  function openAdmin() {
+    if (!state.admin.allowed) return;
+    var modal = $('#adminModal');
+    if (!modal) return;
+    state.lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('no-scroll');
+    renderAdminPlans();
+    setAdmTab('prices');
+    setTimeout(function () { var box = $('.modal', modal); if (box) box.focus(); }, 30);
+  }
+
+  function closeAdmin() {
+    var modal = $('#adminModal');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    if (($('#checkoutModal') && !$('#checkoutModal').hidden) || ($('#cabinetModal') && !$('#cabinetModal').hidden) || ($('#authModal') && !$('#authModal').hidden)) return;
+    document.body.classList.remove('no-scroll');
+    if (state.lastFocus && typeof state.lastFocus.focus === 'function') state.lastFocus.focus();
+  }
+
+  function syncAdminKeyForm() {
+    var sel = $('#admKeyPlan');
+    if (!sel) return;
+    var key = sel.value;
+    var daysEl = $('#admKeyDays');
+    var priceEl = $('#admKeyPrice');
+    if (key === 'manual') return;
+    var p = PLANS[key];
+    if (!p) return;
+    if (daysEl) daysEl.value = p.days;
+    if (priceEl) priceEl.value = p.price;
+  }
+
+  async function createAdminKeys() {
+    var sel = $('#admKeyPlan');
+    var planKey = sel ? sel.value : '7d';
+    var days = Number(($('#admKeyDays') || {}).value);
+    var price = Number(($('#admKeyPrice') || {}).value);
+    var count = Number(($('#admKeyCount') || {}).value);
+    var owner = (($('#admKeyOwner') || {}).value || '').trim();
+    var label = (($('#admKeyLabel') || {}).value || '').trim();
+    if (!Number.isFinite(days) || days < 1 || days > 3650 || Math.floor(days) !== days) { admMsg('admKeyMsg', 'Срок должен быть целым числом от 1 до 3650 дней.', 'err'); return; }
+    if (!Number.isFinite(price) || price < 0 || price > 1000000 || Math.floor(price) !== price) { admMsg('admKeyMsg', 'Цена должна быть целым числом от 0 до 1 000 000.', 'err'); return; }
+    if (!Number.isFinite(count) || count < 1 || count > 100 || Math.floor(count) !== count) { admMsg('admKeyMsg', 'Количество — от 1 до 100.', 'err'); return; }
+    var btn = $('#admKeyCreate');
+    setBtnLoading(btn, true, 'Создаю…');
+    admMsg('admKeyMsg', '');
+    try {
+      var data = await apiPost('/admin/keys/create', { plan: planKey, days: days, price: price, count: count, owner_login: owner, label: label });
+      var created = data.keys || [];
+      var text = created.map(function (k) { return k.key; }).join('\n');
+      var out = $('#admKeyOut');
+      if (out) {
+        out.hidden = false;
+        out.innerHTML = '<div>' + esc(text).replace(/\n/g, '<br>') + '</div><button class="adm-mini" type="button" id="admKeyOutCopy" style="margin-top:8px">Скопировать</button>';
+        var cp = $('#admKeyOutCopy');
+        if (cp) cp.addEventListener('click', function () { copyText(text).then(function (ok) { toast(ok ? 'Ключи скопированы' : 'Не удалось скопировать', ok ? 'ok' : 'err'); }); });
+      }
+      admMsg('admKeyMsg', 'Готово: создано ключей — ' + created.length + (owner ? ', привязано к ' + owner : ''), 'ok');
+      toast('Ключи созданы', 'ok');
+      loadAdminKeys();
+      loadAdminAccounts();
+    } catch (e) {
+      admMsg('admKeyMsg', e.message, 'err');
+      toast(e.message, 'err');
+    } finally {
+      setBtnLoading(btn, false);
+    }
+  }
+
+  async function loadAdminKeys() {
+    var box = $('#admKeysTable');
+    if (!box) return;
+    box.innerHTML = '<div class="adm-empty">Загрузка…</div>';
+    try {
+      var data = await apiPost('/admin/keys', {});
+      state.admin.keys = data.keys || [];
+      renderAdminKeys();
+    } catch (e) {
+      box.innerHTML = '<div class="adm-empty">' + esc(e.message) + '</div>';
+    }
+  }
+
+  function bindAdminTableActions(root) {
+    $$('[data-adm-copy]', root).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var v = btn.getAttribute('data-adm-copy') || '';
+        copyText(v).then(function (ok) { toast(ok ? 'Ключ скопирован' : 'Не удалось скопировать', ok ? 'ok' : 'err'); });
+      });
+    });
+    $$('[data-adm-key]', root).forEach(function (btn) {
+      btn.addEventListener('click', function () { adminKeyAction(btn.getAttribute('data-adm-key'), btn.getAttribute('data-adm-val')); });
+    });
+    $$('[data-adm-acc]', root).forEach(function (btn) {
+      btn.addEventListener('click', function () { adminAccountAction(btn.getAttribute('data-adm-acc'), btn.getAttribute('data-adm-val')); });
+    });
+  }
+
+  function renderAdminKeys() {
+    var box = $('#admKeysTable');
+    if (!box) return;
+    var rows = state.admin.keys || [];
+    if (!rows.length) { box.innerHTML = '<div class="adm-empty">Ключей пока нет — создай первый выше.</div>'; return; }
+    var html = '<table class="adm-table"><thead><tr><th>Ключ</th><th>Срок</th><th>Цена</th><th>Владелец</th><th>HWID</th><th>Статус</th><th></th></tr></thead><tbody>';
+    rows.forEach(function (k) {
+      var hwid = k.hwid ? String(k.hwid).slice(0, 10) + '…' : '—';
+      var owner = k.owner_login || 'свободный';
+      var price = k.price ? formatRub(k.price) : '—';
+      var created = k.created_at ? new Date(k.created_at).toLocaleDateString('ru-RU') : '—';
+      var sub = (k.label ? esc(k.label) + ' · ' : '') + esc(created);
+      var status = k.status || 'Активен';
+      html += '<tr>' +
+        '<td><code>' + esc(k.key) + '</code><div style="color:#9d8fbc;font-size:11px">' + sub + '</div></td>' +
+        '<td>' + esc(k.days || 0) + ' дн.</td>' +
+        '<td>' + esc(price) + '</td>' +
+        '<td>' + esc(owner) + '</td>' +
+        '<td>' + esc(hwid) + '</td>' +
+        '<td>' + esc(status) + '</td>' +
+        '<td><div class="adm-ops">' +
+          '<button class="adm-mini" type="button" data-adm-copy="' + esc(k.key) + '">Копировать</button>' +
+          (k.hwid ? '<button class="adm-mini" type="button" data-adm-key="reset_hwid" data-adm-val="' + esc(k.key) + '">Сбросить HWID</button>' : '') +
+          '<button class="adm-mini" type="button" data-adm-key="' + (status === 'Отключён' ? 'enable' : 'disable') + '" data-adm-val="' + esc(k.key) + '">' + (status === 'Отключён' ? 'Включить' : 'Отключить') + '</button>' +
+          '<button class="adm-mini danger" type="button" data-adm-key="delete" data-adm-val="' + esc(k.key) + '">Удалить</button>' +
+        '</div></td></tr>';
+    });
+    html += '</tbody></table>';
+    box.innerHTML = html;
+    bindAdminTableActions(box);
+  }
+
+  async function adminKeyAction(action, key) {
+    if (action === 'delete' && !window.confirm('Удалить ключ ' + key + '? Он перестанет работать.')) return;
+    try {
+      await apiPost('/admin/keys/action', { action: action, key: key });
+      toast(action === 'delete' ? 'Ключ удалён' : action === 'reset_hwid' ? 'HWID сброшен' : 'Готово', 'ok');
+      loadAdminKeys();
+      loadAdminAccounts();
+    } catch (e) {
+      toast(e.message, 'err');
+    }
+  }
+
+  async function loadAdminAccounts() {
+    var box = $('#admAccTable');
+    if (!box) return;
+    box.innerHTML = '<div class="adm-empty">Загрузка…</div>';
+    try {
+      var data = await apiPost('/admin/accounts', {});
+      state.admin.accounts = data.accounts || [];
+      renderAdminAccounts();
+    } catch (e) {
+      box.innerHTML = '<div class="adm-empty">' + esc(e.message) + '</div>';
+    }
+  }
+
+  function renderAdminAccounts() {
+    var box = $('#admAccTable');
+    if (!box) return;
+    var rows = state.admin.accounts || [];
+    if (!rows.length) { box.innerHTML = '<div class="adm-empty">Аккаунтов пока нет.</div>'; return; }
+    var html = '<table class="adm-table"><thead><tr><th>Логин</th><th>Создан</th><th>Заказов</th><th>Ключей</th><th>HWID</th><th></th></tr></thead><tbody>';
+    rows.forEach(function (a) {
+      var hwid = a.hwid ? String(a.hwid).slice(0, 10) + '…' : '—';
+      var created = a.created_at ? new Date(a.created_at).toLocaleDateString('ru-RU') : '—';
+      html += '<tr>' +
+        '<td><b>' + esc(a.login) + '</b></td>' +
+        '<td>' + esc(created) + '</td>' +
+        '<td>' + esc(a.orders || 0) + '</td>' +
+        '<td>' + esc(a.keys || 0) + '</td>' +
+        '<td>' + esc(hwid) + '</td>' +
+        '<td><div class="adm-ops">' +
+          '<button class="adm-mini" type="button" data-adm-acc="issue" data-adm-val="' + esc(a.login) + '">Выдать ключ</button>' +
+          (a.hwid ? '<button class="adm-mini" type="button" data-adm-acc="reset_hwid" data-adm-val="' + esc(a.login) + '">Сбросить HWID</button>' : '') +
+          '<button class="adm-mini danger" type="button" data-adm-acc="delete" data-adm-val="' + esc(a.login) + '">Удалить</button>' +
+        '</div></td></tr>';
+    });
+    html += '</tbody></table>';
+    box.innerHTML = html;
+    bindAdminTableActions(box);
+  }
+
+  async function adminAccountAction(action, login) {
+    if (action === 'issue') {
+      var owner = $('#admKeyOwner');
+      if (owner) owner.value = login;
+      setAdmTab('keys');
+      if (owner) owner.focus();
+      toast('Логин ' + login + ' подставлен в форму ключа', 'ok');
+      return;
+    }
+    if (action === 'delete' && !window.confirm('Удалить аккаунт ' + login + ' вместе с его заказами? Ключи останутся в списке.')) return;
+    try {
+      await apiPost('/admin/accounts/action', { action: action, login: login });
+      toast(action === 'delete' ? 'Аккаунт удалён' : 'HWID аккаунта сброшен', 'ok');
+      loadAdminAccounts();
+      loadAdminKeys();
+    } catch (e) {
+      toast(e.message, 'err');
+    }
   }
 
   function toast(text, type) {
@@ -1540,6 +1973,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       order.key = data.key || data.demoKey || '';
       state.lastOrder = order;
       if (data.user) { state.user = data.user; updateAccountUI(); }
+      if (Array.isArray(data.plans)) applyPlans(data.plans);
 
       renderOrderCard(order);
       var demoFlag = $('#demoFlag');
@@ -1868,16 +2302,42 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     var redeemInput = $('#redeemInput');
     if (redeemInput) redeemInput.addEventListener('input', function () { redeemInput.removeAttribute('aria-invalid'); var e = $('#redeemError'); if (e) e.textContent = ''; });
 
+    var adminOpen = $('#adminOpenBtn');
+    if (adminOpen) adminOpen.addEventListener('click', function () { closeMobileMenu(); openAdmin(); });
+    var mobileAdmin = $('#mobileAdminBtn');
+    if (mobileAdmin) mobileAdmin.addEventListener('click', function () { closeMobileMenu(); openAdmin(); });
+    var admClose = $('#admClose');
+    if (admClose) admClose.addEventListener('click', closeAdmin);
+    var admModal = $('#adminModal');
+    if (admModal) admModal.addEventListener('mousedown', function (event) { if (event.target === admModal) closeAdmin(); });
+    $$('.js-adm-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () { setAdmTab(btn.getAttribute('data-adm-tab')); });
+    });
+    var admPlansSave = $('#admPlansSave');
+    if (admPlansSave) admPlansSave.addEventListener('click', saveAdminPlans);
+    var admPlansReload = $('#admPlansReload');
+    if (admPlansReload) admPlansReload.addEventListener('click', function () { admMsg('admPlansMsg', ''); loadAdminStatus().then(renderAdminPlans); });
+    var admKeyPlan = $('#admKeyPlan');
+    if (admKeyPlan) admKeyPlan.addEventListener('change', syncAdminKeyForm);
+    var admKeyCreate = $('#admKeyCreate');
+    if (admKeyCreate) admKeyCreate.addEventListener('click', createAdminKeys);
+    var admKeyReload = $('#admKeyReload');
+    if (admKeyReload) admKeyReload.addEventListener('click', loadAdminKeys);
+    var admAccReload = $('#admAccReload');
+    if (admAccReload) admAccReload.addEventListener('click', loadAdminAccounts);
+
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') {
         var cabOpen = $('#cabinetModal') && !$('#cabinetModal').hidden;
-        if (cabOpen) closeCabinet();
+        var admOpen = $('#adminModal') && !$('#adminModal').hidden;
+        if (admOpen) closeAdmin();
+        else if (cabOpen) closeCabinet();
         else if ($('#authModal') && !$('#authModal').hidden) closeAuth();
         else closeCheckout();
         closeMobileMenu();
       }
       var activeModal = function (q) { return q && !q.hidden; };
-      var topModal = activeModal($('#cabinetModal')) ? $('#cabinetModal') : (activeModal($('#authModal')) ? $('#authModal') : $('#checkoutModal'));
+      var topModal = activeModal($('#adminModal')) ? $('#adminModal') : (activeModal($('#cabinetModal')) ? $('#cabinetModal') : (activeModal($('#authModal')) ? $('#authModal') : $('#checkoutModal')));
       if (event.key === 'Tab' && topModal && !topModal.hidden) {
         var focusable = $$('button, input, textarea, a[href], [tabindex]:not([tabindex="-1"])', topModal).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
         if (!focusable.length) return;
@@ -2021,6 +2481,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     initShaderBackground();
     bind();
     updateAccountUI();
+    loadPlans();
+    loadAdminStatus();
     if (state.token) restoreSession();
   }
 
