@@ -656,7 +656,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
         <div class="download-copy">
           <span class="kicker">Загрузка</span>
           <h2>Скачай Flyper Loader</h2>
-          <p>Один файл — без папок и установки. Запусти <strong>FlyperLoader.exe</strong>, войди по ключу из личного кабинета и нажми «Запустить».</p>
+          <p>Один файл — без папок и установки. Запусти <strong>FlyperLoader.exe</strong>, войди по ключу или логину из личного кабинета и нажми «Запустить».</p>
           <ul class="download-list">
             <li>Windows 10/11 · 64-bit</li>
             <li>Один exe · ~1,2 МБ</li>
@@ -756,7 +756,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
         </details>
         <details class="faq-item reveal">
           <summary>Нужна ли регистрация на сайте?<span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="faq-body"><p>Да, укажи email, ник и пароль при регистрации — аккаунт создаётся сразу, без подтверждения почты. После входа открывается личный кабинет с заказами и ключами.</p></div>
+          <div class="faq-body"><p>Да, укажи логин и пароль при регистрации — аккаунт создаётся сразу, без подтверждения почты и без запуска лоадера. После входа открывается личный кабинет с заказами и ключами.</p></div>
         </details>
         <details class="faq-item reveal">
           <summary>Где посмотреть ключ после заказа?<span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
@@ -768,7 +768,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
         </details>
         <details class="faq-item reveal">
           <summary>Как запустить клиент?<span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="faq-body"><p>Открой <strong>FlyperLoader.exe</strong>, войди по ключу из личного кабинета и нажми «Запустить». Лоадер сам проверит процесс игры и запустит RustMe.</p></div>
+          <div class="faq-body"><p>Открой <strong>FlyperLoader.exe</strong>, войди по ключу или логину из личного кабинета и нажми «Запустить». Лоадер сам проверит процесс игры и запустит RustMe.</p></div>
         </details>
         <details class="faq-item reveal">
           <summary>Что входит в любой тариф?<span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
@@ -858,13 +858,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
         </div>
         <form id="orderForm" novalidate>
           <div class="field">
-            <label for="contactInput">Email аккаунта</label>
-            <input id="contactInput" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@mail.ru" aria-describedby="contactHint" readonly>
+            <label for="contactInput">Логин аккаунта</label>
+            <input id="contactInput" name="login" type="text" autocomplete="username" placeholder="Твой логин" aria-describedby="contactHint" readonly>
             <p class="hint" id="contactHint">Ключ доступа сгенерируется автоматически и сохранится в личном кабинете.</p>
-          </div>
-          <div class="field">
-            <label for="nickInput">Ник в RustMe <span style="color:#8e81aa;font-weight:400">(необязательно)</span></label>
-            <input id="nickInput" name="nick" type="text" autocomplete="off" maxlength="32" placeholder="Твой никнейм">
           </div>
           <p class="form-error" id="orderError" role="alert"></p>
           <div class="summary"><span>Итого к оплате</span><b id="orderTotal">550 ₽</b></div>
@@ -908,8 +904,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       <div id="loginPane">
         <form id="loginForm" novalidate>
           <div class="field">
-            <label for="loginEmail">Email</label>
-            <input id="loginEmail" name="loginEmail" type="email" autocomplete="email" inputmode="email" placeholder="name@mail.ru">
+            <label for="loginLogin">Логин</label>
+            <input id="loginLogin" name="loginLogin" type="text" autocomplete="username" spellcheck="false" placeholder="Твой логин">
           </div>
           <div class="field">
             <label for="loginPassword">Пароль</label>
@@ -923,12 +919,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       <div id="registerPane" hidden>
         <form id="registerForm" novalidate>
           <div class="field">
-            <label for="regEmail">Email</label>
-            <input id="regEmail" name="regEmail" type="email" autocomplete="email" inputmode="email" placeholder="name@mail.ru">
-          </div>
-          <div class="field">
-            <label for="regNick">Ник в RustMe <span style="color:#8e81aa;font-weight:400">(необязательно)</span></label>
-            <input id="regNick" name="regNick" type="text" autocomplete="nickname" maxlength="32" placeholder="Твой никнейм">
+            <label for="regLogin">Логин</label>
+            <input id="regLogin" name="regLogin" type="text" autocomplete="username" spellcheck="false" maxlength="24" placeholder="Придумай логин">
+            <p class="hint">3–24 символа: буквы, цифры, _ . -</p>
           </div>
           <div class="field">
             <label for="regPassword">Пароль</label>
@@ -973,7 +966,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
           <div class="cab-stats">
             <div class="cab-stat"><small>Заказов</small><b id="statOrders">0</b></div>
             <div class="cab-stat"><small>Ключей доступа</small><b id="statKeys">0</b></div>
-            <div class="cab-stat"><small>Email аккаунта</small><span id="statEmail">—</span></div>
+            <div class="cab-stat"><small>Логин аккаунта</small><span id="statEmail">—</span></div>
           </div>
           <div class="cab-card">
             <div class="cab-card-head"><h3>Последний заказ</h3><span class="status-badge" id="latestBadge"><i></i>Активен</span></div>
@@ -1009,24 +1002,16 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
         </div>
         <div class="cab-pane" id="cab-settings">
           <h2 class="cab-title">Настройки профиля</h2>
-          <p class="cab-sub">Ник отображается в кабинете и подставляется в новые заказы.</p>
+          <p class="cab-sub">Логин и пароль используются для входа на сайт и в Flyper Loader.</p>
           <div class="cab-card">
-            <form id="profileForm" novalidate>
-              <div class="field">
-                <label for="profileNick">Ник в RustMe</label>
-                <input id="profileNick" name="profileNick" type="text" maxlength="32" autocomplete="nickname" placeholder="Твой никнейм">
-              </div>
-              <div class="field">
-                <label for="profileEmail">Email</label>
-                <input id="profileEmail" name="profileEmail" type="email" readonly>
-              </div>
-              <p class="form-error" id="profileError" role="alert"></p>
-              <button class="btn btn-primary btn-block" id="profileSubmit" type="submit">Сохранить изменения</button>
-            </form>
+            <div class="field">
+              <label for="profileLogin">Логин</label>
+              <input id="profileLogin" type="text" readonly>
+            </div>
           </div>
           <div class="profile-grid">
             <div class="profile-cell"><small>Статус аккаунта</small><b>Аккаунт активен</b></div>
-            <div class="profile-cell"><small>Вход в Flyper Loader</small><b>По ключу доступа</b></div>
+            <div class="profile-cell"><small>Вход в Flyper Loader</small><b>По логину и паролю или по ключу</b></div>
           </div>
         </div>
       </div>
@@ -1044,7 +1029,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     paymentUrl: '',
     telegramUrl: ''
   };
-  var API_BASE = 'http://127.0.0.1:17891/api';
+  var API_BASE = 'https://flyper-auth-api.netlify.app/api';
   var ORDER_API = API_BASE + '/shop/order';
 
   var PLANS = {
@@ -1092,14 +1077,16 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     Object.keys(payload || {}).forEach(function (k) { body[k] = payload[k]; });
     if (withAuth && state.token) body.token = state.token;
     var res;
+    var headers = { 'Content-Type': 'application/json' };
+    if (withAuth && state.token) headers['Authorization'] = 'Bearer ' + state.token;
     try {
       res = await fetch(API_BASE + path, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: headers,
         body: JSON.stringify(body)
       });
     } catch (netErr) {
-      var offline = new Error('сервер лоадера не запущен или недоступен');
+      var offline = new Error('сервер аккаунтов недоступен — проверь подключение к интернету');
       offline.status = 0;
       throw offline;
     }
@@ -1213,12 +1200,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     if (err) err.textContent = '';
     var input = $('#contactInput');
     if (input) {
-      input.value = state.user.email || '';
+      input.value = state.user.login || state.user.nick || '';
       input.removeAttribute('aria-invalid');
       input.setAttribute('readonly', '');
     }
-    var nick = $('#nickInput');
-    if (nick && !nick.value && state.user.nick) nick.value = state.user.nick;
     updatePlanUI();
     modal.hidden = false;
     document.body.classList.add('no-scroll');
@@ -1249,8 +1234,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     var subtitle = $('#authSubtitle');
     if (subtitle) {
       subtitle.textContent = name === 'register'
-        ? 'Создай аккаунт на сайте — email, ник и пароль'
-        : 'Войди в аккаунт по email и паролю';
+        ? 'Создай аккаунт на сайте — логин и пароль'
+        : 'Войди в аккаунт по логину и паролю';
     }
     var title = $('#authTitle');
     if (title) title.textContent = name === 'register' ? 'Регистрация' : 'Вход в личный кабинет';
@@ -1268,7 +1253,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     var box = $('.modal', modal);
     setTimeout(function () {
       if (box) box.focus();
-      if ((tab || 'login') === 'login') { var e = $('#loginEmail'); if (e) e.focus(); }
+      if ((tab || 'login') === 'login') { var e = $('#loginLogin'); if (e) e.focus(); }
+      else { var r = $('#regLogin'); if (r) r.focus(); }
     }, 40);
   }
 
@@ -1297,7 +1283,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     if (user) {
       if (pill) pill.hidden = false;
       if (loginBtn) loginBtn.hidden = true;
-      var nick = user.nick || (user.email || '').split('@')[0];
+      var nick = user.login || user.nick || '';
       var navNick = $('#navNick');
       if (navNick) navNick.textContent = nick;
       var av = $('#navAvatar');
@@ -1348,7 +1334,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     var user = state.user;
     if (!user) return;
     var orders = ordersOf(user);
-    var nick = user.nick || (user.email || '').split('@')[0];
+    var nick = user.login || user.nick || '';
     var hello = $('#cabHello');
     if (hello) hello.textContent = 'Привет, ' + nick + '!';
     var cabNick = $('#cabNick');
@@ -1356,13 +1342,13 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     var cabAvatar = $('#cabAvatar');
     if (cabAvatar) cabAvatar.textContent = (nick || 'F').charAt(0).toUpperCase();
     var cabEmail = $('#cabEmail');
-    if (cabEmail) cabEmail.textContent = user.email || '—';
+    if (cabEmail) cabEmail.textContent = nick || '—';
     var statOrders = $('#statOrders');
     if (statOrders) statOrders.textContent = String(orders.length);
     var statKeys = $('#statKeys');
     if (statKeys) statKeys.textContent = String(orders.filter(function (o) { return o.key; }).length);
     var statEmail = $('#statEmail');
-    if (statEmail) statEmail.textContent = user.email || '—';
+    if (statEmail) statEmail.textContent = nick || '—';
 
     var latest = orders.length ? orders[0] : null;
     var latestBody = $('#cabLatestBody');
@@ -1395,17 +1381,15 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
             '<span class="status-badge"><i></i>' + esc(o.status || 'Активен') + '</span></div>' +
             (o.key ? keyBoxHtml(o.key) : '') +
             '<div class="order-meta">' + (o.price > 0 ? '<span>' + esc(formatRub(o.price)) + '</span>' : '<span>Привязан к аккаунту</span>') +
-            (o.nick ? '<span>Ник: ' + esc(o.nick) + '</span>' : '') + '</div></div>';
+            '</div></div>';
         });
         list.innerHTML = html;
         bindKeyCopy(list);
       }
     }
 
-    var profileNick = $('#profileNick');
-    if (profileNick) profileNick.value = user.nick || '';
-    var profileEmail = $('#profileEmail');
-    if (profileEmail) profileEmail.value = user.email || '';
+    var profileLogin = $('#profileLogin');
+    if (profileLogin) profileLogin.value = user.login || user.nick || '';
   }
 
   function keyBoxHtml(key) {
@@ -1498,10 +1482,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       ['Номер заказа', order.id],
       ['Тариф', order.planName + ' · ' + order.days + ' дн.'],
       ['К оплате', formatRub(order.price) + ' (' + order.perDay + ' ₽/день)'],
-      ['Аккаунт', order.contact]
+      ['Логин', order.contact]
     ];
     if (order.key) rows.push(['Ключ доступа', order.key]);
-    if (order.nick) rows.push(['Ник в RustMe', order.nick]);
     rows.forEach(function (row) {
       var r = document.createElement('div');
       r.className = 'r';
@@ -1518,20 +1501,16 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
   async function submitOrder(event) {
     event.preventDefault();
     var input = $('#contactInput');
-    var nick = $('#nickInput');
     var error = $('#orderError');
     var submitBtn = $('#orderSubmit');
-    var value = input ? input.value.trim().toLowerCase() : '';
     if (!state.user || !state.token) {
       state.pendingPlan = state.plan;
       closeCheckout();
       openAuth('login');
       return;
     }
-    if ((state.user.email || '').toLowerCase() !== value) {
-      value = state.user.email;
-      if (input) input.value = value;
-    }
+    var value = state.user.login || state.user.nick || '';
+    if (input) input.value = value;
     if (error) error.textContent = '';
 
     var plan = PLANS[state.plan];
@@ -1543,7 +1522,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       price: plan.price,
       perDay: plan.perDay,
       contact: value,
-      nick: nick ? nick.value.trim() : '',
       createdAt: new Date(),
       mode: '',
       key: ''
@@ -1556,7 +1534,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     }
     if (error) error.textContent = '';
     try {
-      var data = await apiPost('/shop/order', { orderId: order.id, plan: state.plan, email: value, nick: order.nick }, true);
+      var data = await apiPost('/shop/order', { orderId: order.id, plan: state.plan }, true);
       order.id = data.orderId || order.id;
       order.mode = 'account';
       order.key = data.key || data.demoKey || '';
@@ -1588,7 +1566,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
         return;
       }
       var message = err && err.message ? err.message : 'неизвестная ошибка';
-      if (err.status === 0) message += '. Запусти FlyperLoader.exe и попробуй снова';
       if (error) error.textContent = 'Не удалось оформить заказ: ' + message + '.';
       toast('Не удалось отправить заявку', 'err');
     } finally {
@@ -1605,10 +1582,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       'Номер: ' + order.id,
       'Тариф: ' + order.planName + ' (' + order.days + ' дн.)',
       'Сумма: ' + formatRub(order.price) + ' (' + order.perDay + ' ₽/день)',
-      'Аккаунт: ' + order.contact
+      'Логин: ' + order.contact
     ];
     if (order.key) lines.push('Ключ доступа: ' + order.key);
-    if (order.nick) lines.push('Ник в RustMe: ' + order.nick);
     lines.push('Дата: ' + order.createdAt.toLocaleString('ru-RU'));
     return lines.join('\n');
   }
@@ -1637,20 +1613,20 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     } else {
       openCabinet('overview');
     }
-    toast('Ты вошёл как ' + (user.nick || user.email), 'ok');
+    toast('Ты вошёл как ' + (user.login || user.nick || ''), 'ok');
   }
 
   async function submitLogin(event) {
     event.preventDefault();
-    var email = $('#loginEmail');
+    var input = $('#loginLogin');
     var password = $('#loginPassword');
     var error = $('#loginError');
     var btn = $('#loginSubmit');
-    var emailValue = email ? email.value.trim().toLowerCase() : '';
+    var loginValue = input ? input.value.trim() : '';
     var passwordValue = password ? password.value : '';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
-      if (error) error.textContent = 'Укажи корректный email (например, name@mail.ru).';
-      if (email) { email.setAttribute('aria-invalid', 'true'); email.focus(); }
+    if (!loginValue) {
+      if (error) error.textContent = 'Введи логин.';
+      if (input) { input.setAttribute('aria-invalid', 'true'); input.focus(); }
       return;
     }
     if (!passwordValue) {
@@ -1661,11 +1637,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     if (error) error.textContent = '';
     setBtnLoading(btn, true, 'Вхожу…');
     try {
-      var data = await apiPost('/account/login', { email: emailValue, password: passwordValue });
+      var data = await apiPost('/account/login', { login: loginValue, password: passwordValue });
       if (password) password.value = '';
       finishAuth(data.token, data.user);
     } catch (err) {
-      var message = err.status === 0 ? 'сервер лоадера не запущен или недоступен — запусти FlyperLoader.exe' : err.message;
+      var message = err.status === 0 ? 'сервер аккаунтов недоступен — проверь подключение к интернету' : err.message;
       if (error) error.textContent = message;
       if (err.status === 401 && password) { password.setAttribute('aria-invalid', 'true'); password.focus(); }
     } finally {
@@ -1675,18 +1651,16 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
 
   async function submitRegister(event) {
     event.preventDefault();
-    var email = $('#regEmail');
-    var nick = $('#regNick');
+    var input = $('#regLogin');
     var pass = $('#regPassword');
     var pass2 = $('#regPassword2');
     var error = $('#registerError');
-    var emailValue = email ? email.value.trim().toLowerCase() : '';
-    var nickValue = nick ? nick.value.trim() : '';
+    var loginValue = input ? input.value.trim() : '';
     var passValue = pass ? pass.value : '';
     var pass2Value = pass2 ? pass2.value : '';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
-      if (error) error.textContent = 'Укажи корректный email (например, name@mail.ru).';
-      if (email) { email.setAttribute('aria-invalid', 'true'); email.focus(); }
+    if (!/^[A-Za-z0-9][A-Za-z0-9_.-]{2,23}$/.test(loginValue)) {
+      if (error) error.textContent = 'Логин должен быть 3–24 символов: буквы, цифры, _ . -';
+      if (input) { input.setAttribute('aria-invalid', 'true'); input.focus(); }
       return;
     }
     if (passValue.length < 6) {
@@ -1703,16 +1677,16 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     var btn = $('#registerSubmit');
     setBtnLoading(btn, true, 'Создаём аккаунт…');
     try {
-      var data = await apiPost('/account/register', { email: emailValue, password: passValue, nick: nickValue });
+      var data = await apiPost('/account/register', { login: loginValue, password: passValue });
       if (pass) pass.value = '';
       if (pass2) pass2.value = '';
       state.reg = null;
       finishAuth(data.token, data.user);
-      toast('Аккаунт создан · теперь можно войти в лоадер', 'ok');
+      toast('Аккаунт создан · войди с ним в лоадер', 'ok');
     } catch (err) {
-      var message = err.status === 0 ? 'сервер лоадера не запущен — запусти FlyperLoader.exe и попробуй снова' : err.message;
+      var message = err.status === 0 ? 'сервер аккаунтов недоступен — проверь подключение к интернету' : err.message;
       if (error) error.textContent = message;
-      if (err.status === 409 && email) { email.setAttribute('aria-invalid', 'true'); email.focus(); }
+      if (err.status === 409 && input) { input.setAttribute('aria-invalid', 'true'); input.focus(); }
     } finally {
       setBtnLoading(btn, false);
     }
@@ -1747,37 +1721,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       setCabTab('orders');
       toast('Ключ добавлен в кабинет', 'ok');
     } catch (err) {
-      var message = err.status === 0 ? 'сервер лоадера не запущен — запусти FlyperLoader.exe' : err.message;
+      var message = err.status === 0 ? 'сервер аккаунтов недоступен — проверь подключение к интернету' : err.message;
       if (error) error.textContent = message;
       if (input) input.setAttribute('aria-invalid', 'true');
-      if (err.status === 401) { setSession('', null); closeCabinet(); openAuth('login'); }
-    } finally {
-      setBtnLoading(btn, false);
-    }
-  }
-
-  async function submitProfile(event) {
-    event.preventDefault();
-    var input = $('#profileNick');
-    var error = $('#profileError');
-    var btn = $('#profileSubmit');
-    var nick = input ? input.value.trim() : '';
-    if (!nick) {
-      if (error) error.textContent = 'Ник не может быть пустым.';
-      if (input) { input.setAttribute('aria-invalid', 'true'); input.focus(); }
-      return;
-    }
-    if (error) error.textContent = '';
-    setBtnLoading(btn, true, 'Сохраняем…');
-    try {
-      var data = await apiPost('/account/profile', { nick: nick }, true);
-      state.user = data.user;
-      updateAccountUI();
-      renderCabinet();
-      toast('Профиль обновлён', 'ok');
-    } catch (err) {
-      var message = err.status === 0 ? 'сервер лоадера не запущен — запусти FlyperLoader.exe' : err.message;
-      if (error) error.textContent = message;
       if (err.status === 401) { setSession('', null); closeCabinet(); openAuth('login'); }
     } finally {
       setBtnLoading(btn, false);
@@ -1890,15 +1836,15 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
 
     var loginForm = $('#loginForm');
     if (loginForm) loginForm.addEventListener('submit', submitLogin);
-    var loginEmail = $('#loginEmail');
+    var loginLogin = $('#loginLogin');
     var loginPassword = $('#loginPassword');
-    [loginEmail, loginPassword].forEach(function (el) {
+    [loginLogin, loginPassword].forEach(function (el) {
       if (el) el.addEventListener('input', function () { el.removeAttribute('aria-invalid'); var e = $('#loginError'); if (e) e.textContent = ''; });
     });
 
     var registerForm = $('#registerForm');
     if (registerForm) registerForm.addEventListener('submit', submitRegister);
-    ['regEmail', 'regNick', 'regPassword', 'regPassword2'].forEach(function (id) {
+    ['regLogin', 'regPassword', 'regPassword2'].forEach(function (id) {
       var el = $('#' + id);
       if (el) el.addEventListener('input', function () { el.removeAttribute('aria-invalid'); var e = $('#registerError'); if (e) e.textContent = ''; });
     });
@@ -1916,15 +1862,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     var cabRedeemBtn = $('#cabRedeemBtn');
     if (cabRedeemBtn) cabRedeemBtn.addEventListener('click', function () { setCabTab('redeem'); var i = $('#redeemInput'); if (i) i.focus(); });
     var cabSettingsBtn = $('#cabSettingsBtn');
-    if (cabSettingsBtn) cabSettingsBtn.addEventListener('click', function () { setCabTab('settings'); var i = $('#profileNick'); if (i) i.focus(); });
+    if (cabSettingsBtn) cabSettingsBtn.addEventListener('click', function () { setCabTab('settings'); });
     var redeemForm = $('#redeemForm');
     if (redeemForm) redeemForm.addEventListener('submit', submitRedeem);
     var redeemInput = $('#redeemInput');
     if (redeemInput) redeemInput.addEventListener('input', function () { redeemInput.removeAttribute('aria-invalid'); var e = $('#redeemError'); if (e) e.textContent = ''; });
-    var profileForm = $('#profileForm');
-    if (profileForm) profileForm.addEventListener('submit', submitProfile);
-    var profileNick = $('#profileNick');
-    if (profileNick) profileNick.addEventListener('input', function () { profileNick.removeAttribute('aria-invalid'); var e = $('#profileError'); if (e) e.textContent = ''; });
 
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') {
