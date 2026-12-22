@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07050f">
-<meta name="description" content="Flyper — приватный клиент для RustMe. Удобный запуск через Flyper Loader, ключи на 3 дня, 7 дней и 30 дней.">
-<title>Flyper — клиент для RustMe</title>
+<meta name="description" content="Flyper — приватный клиент для RustMe. Удобный запуск через Flyper Loader, ключи на 3 дня, 7 дней и 30 дней. Новогоднее обновление: снегопад, гирлянда и зимнее настроение на сайте.">
+<title>Flyper — клиент для RustMe · Новогоднее обновление</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%2323114a'/%3E%3Cpath d='M17 13v22M17 13h13M17 24h10' fill='none' stroke='%23d8b4fe' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -490,6 +490,23 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
 .loader-rustme b{display:block;font-size:11px;line-height:1.1;text-align:left}
 .loader-rustme small{display:block;font-size:8.5px;color:#b7a5d8;margin-top:2px;text-align:left}
 @media (max-width:600px){.loader-logo{width:66px;height:66px;border-radius:19px}.loader-logo img{border-radius:19px}.loader-name{font-size:21px;margin-top:11px}.loader-status{margin-top:14px;padding:10px 12px}.loader-rustme{left:8px;bottom:8px}}
+
+/* ===== Новогоднее обновление ===== */
+:root{--ny-gold:#ffd166;--ny-green:#3ddc84;--ny-red:#ff5d7a;--ny-ice:#9fe8ff}
+.ny-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
+.ny-garland{position:fixed;left:0;right:0;top:0;height:22px;pointer-events:none;z-index:45;overflow:hidden}
+.ny-garland svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ny-garland path{fill:none;stroke:rgba(214,190,255,.5);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.ny-bulb{position:absolute;width:9px;height:12px;margin-left:-4.5px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 28%,#fff 0 12%,var(--c) 58%,rgba(0,0,0,.25) 100%);box-shadow:0 0 10px 2px var(--c),0 0 22px 4px var(--c);opacity:.92;animation:nyBlink 2.6s ease-in-out infinite}
+.ny-bulb::before{content:"";position:absolute;left:50%;top:-3px;width:4px;height:4px;margin-left:-2px;border-radius:1px;background:#2a1b4a}
+@keyframes nyBlink{0%,100%{opacity:.95;filter:brightness(1.15)}45%{opacity:.45;filter:brightness(.75)}}
+.ny-banner{display:flex;width:fit-content;max-width:100%;align-items:center;gap:10px;margin:10px 0 14px;padding:8px 15px 8px 11px;border-radius:999px;border:1px solid rgba(255,209,102,.45);background:linear-gradient(100deg,rgba(61,220,132,.16),rgba(168,85,247,.22) 45%,rgba(255,93,122,.18));box-shadow:0 0 26px rgba(168,85,247,.25),inset 0 1px 0 rgba(255,255,255,.12);color:#f6ecff;font-size:12.5px;font-weight:600;letter-spacing:.01em;position:relative;overflow:hidden;vertical-align:middle}
+.ny-banner b{font-weight:800;color:#ffe9a8}
+.ny-banner .ny-flake{font-size:15px;line-height:1;filter:drop-shadow(0 0 6px rgba(159,232,255,.8))}
+.ny-banner::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);animation:nyShine 4.2s ease-in-out infinite}
+@keyframes nyShine{0%,55%{left:-60%}100%{left:130%}}
+.ny-cta-note{color:#ffe9a8 !important;font-weight:600}
+@media (prefers-reduced-motion:reduce){.ny-bulb{animation:none}.ny-banner::after{display:none}}
 </style>
 </head>
 <body>
@@ -513,6 +530,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
   <canvas id="shaderBg" class="shader-bg" aria-hidden="true"></canvas>
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 </div>
+<canvas id="nySnow" class="ny-snow" aria-hidden="true"></canvas>
+<div class="ny-garland" id="nyGarland" aria-hidden="true"></div>
+
 
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
@@ -563,6 +583,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="pill"><i></i>Клиент для RustMe · обновление 1.0.4</span>
+        <div class="ny-banner" role="note"><span class="ny-flake" aria-hidden="true">❄</span><span><b>Новогоднее обновление</b> — снегопад, гирлянда и праздничное настроение 🎄</span></div>
         <h1>Твой RustMe.<span>Твои правила.</span></h1>
         <p class="lead">Flyper — приватный клиент для RustMe с удобным запуском через Flyper Loader. Один ключ, быстрый вход и понятные условия — всё, чтобы сразу перейти к игре.</p>
         <div class="hero-actions">
@@ -822,7 +843,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       <div class="cta-inner">
         <div>
           <h2 id="ctaTitle">Готов почувствовать преимущество?</h2>
-          <p>Выбери срок, получи ключ и запусти Flyper в следующем бою на RustMe.</p>
+          <p>Выбери срок, получи ключ и запусти Flyper в следующем бою на RustMe. <span class="ny-cta-note">С Новым годом! ❄</span></p>
         </div>
         <div class="cta-actions">
           <a class="btn btn-primary" href="#pricing">Выбрать тариф</a>
@@ -860,7 +881,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 Flyper. Все права защищены.</span>
+      <span>© 2026 Flyper. Все права защищены. <span class="ny-cta-note">С Новым годом! ❄</span></span>
       <span>Играй с умом — использование сторонних программ может нарушать правила сервера.</span>
     </div>
   </div>
@@ -2477,8 +2498,101 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     requestAnimationFrame(draw);
   }
 
+  function initNewYear() {
+    var reduce = false;
+    try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { reduce = false; }
+
+    var g = document.getElementById('nyGarland');
+    if (g) {
+      var cols = ['#ffd166', '#ff5d7a', '#3ddc84', '#9fe8ff', '#c084fc', '#ffa94d'];
+      var VBW = 1440, VBH = 22, repeats = 8, sag = 8, baseY = 3;
+      var seg = VBW / repeats, d = 'M0 ' + baseY;
+      for (var x = 0; x < repeats; x++) {
+        d += ' Q ' + (x * seg + seg / 2) + ' ' + (baseY + sag * 2) + ' ' + ((x + 1) * seg) + ' ' + baseY;
+      }
+      g.innerHTML = '<svg viewBox="0 0 ' + VBW + ' ' + VBH + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '"/></svg>';
+      var nb = Math.max(8, Math.min(22, Math.round(window.innerWidth / 80)));
+      for (var i = 0; i < nb; i++) {
+        var px = (i + 0.5) / nb;
+        var py = baseY + sag * Math.abs(Math.sin(Math.PI * px * repeats));
+        var b = document.createElement('span');
+        b.className = 'ny-bulb';
+        b.style.left = (px * 100).toFixed(2) + '%';
+        b.style.top = (py - 1).toFixed(1) + 'px';
+        b.style.setProperty('--c', cols[i % cols.length]);
+        b.style.animationDelay = (-((i * 0.41) % 2.6)).toFixed(2) + 's';
+        g.appendChild(b);
+      }
+    }
+
+    var cv = document.getElementById('nySnow');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d');
+    if (!ctx) return;
+    var flakes = [], W = 0, H = 0, DPR = 1;
+
+    function newFlake(anywhere) {
+      var r = 1 + Math.random() * 2.6;
+      return {
+        x: Math.random() * W,
+        y: anywhere ? Math.random() * H : -10,
+        r: r,
+        s: 18 + r * 13 + Math.random() * 16,
+        a: Math.random() * Math.PI * 2,
+        w: 0.4 + Math.random() * 0.9,
+        o: 0.35 + Math.random() * 0.5
+      };
+    }
+
+    function resizeSnow() {
+      DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      cv.width = Math.max(1, Math.floor(W * DPR));
+      cv.height = Math.max(1, Math.floor(H * DPR));
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      var n = Math.round(Math.min(130, Math.max(30, (W * H) / 16000)));
+      while (flakes.length < n) flakes.push(newFlake(true));
+      flakes.length = n;
+    }
+
+    function paintFlakes() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(255,255,255,' + f.o.toFixed(2) + ')';
+        ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+        ctx.fill();
+      }
+    }
+
+    var last = 0;
+    function frame(now) {
+      if (!last) last = now;
+      var dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.a += dt * f.w;
+        f.y += f.s * dt;
+        f.x += Math.sin(f.a) * 18 * dt + 6 * dt;
+        if (f.y > H + 8) { f.y = -8; f.x = Math.random() * W; }
+        if (f.x < -10) f.x = W + 8; else if (f.x > W + 10) f.x = -8;
+      }
+      paintFlakes();
+      requestAnimationFrame(frame);
+    }
+
+    resizeSnow();
+    window.addEventListener('resize', resizeSnow, { passive: true });
+    if (reduce) { paintFlakes(); return; }
+    requestAnimationFrame(frame);
+  }
+
   function initSite() {
     initShaderBackground();
+    initNewYear();
     bind();
     updateAccountUI();
     loadPlans();
