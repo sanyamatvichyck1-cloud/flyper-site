@@ -494,8 +494,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
 /* ===== Новогоднее обновление ===== */
 :root{--ny-gold:#ffd166;--ny-green:#3ddc84;--ny-red:#ff5d7a;--ny-ice:#9fe8ff}
 .ny-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
-.ny-garland{position:fixed;left:0;right:0;top:0;height:26px;pointer-events:none;z-index:45;overflow:hidden}
-.ny-garland::after{content:"";position:absolute;left:0;right:0;top:0;height:44px;background:linear-gradient(180deg,rgba(168,85,247,.16),transparent);pointer-events:none}
+.ny-garland{position:fixed;left:0;right:0;top:0;height:26px;pointer-events:none;z-index:45;overflow:visible}
+.ny-garland::after{content:"";position:absolute;left:0;right:0;top:0;height:48px;background:linear-gradient(180deg,rgba(168,85,247,.16),transparent);pointer-events:none}
+.ny-garland svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.ny-garland path{fill:none;stroke:rgba(226,205,255,.55);stroke-width:1.5;vector-effect:non-scaling-stroke}
 .ny-bulb{position:absolute;width:10px;height:14px;margin-left:-5px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 26%,#fff 0 14%,var(--c) 60%,rgba(0,0,0,.28) 100%);box-shadow:0 0 12px 3px var(--c),0 0 28px 7px var(--c);opacity:.95;animation:nyBlink 2.6s ease-in-out infinite}
 .ny-bulb::before{content:"";position:absolute;left:50%;top:-4px;width:4px;height:5px;margin-left:-2px;border-radius:1.5px;background:#2a1b4a}
 .ny-bulb.ny-orb{width:12px;height:12px;margin-left:-6px;border-radius:50%}
@@ -2526,7 +2528,12 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;background:rgba(5,3,
     var g = document.getElementById('nyGarland');
     if (g) {
       var cols = ['#ffd166', '#ff5d7a', '#3ddc84', '#9fe8ff', '#c084fc', '#ffa94d', '#f472b6'];
-      var repeats = 7, sag = 10, baseY = 3;
+      var VBW = 1440, VBH = 26, repeats = 7, sag = 10, baseY = 3;
+      var seg = VBW / repeats, d = 'M0 ' + baseY;
+      for (var x = 0; x < repeats; x++) {
+        d += ' Q ' + (x * seg + seg / 2) + ' ' + (baseY + sag * 2) + ' ' + ((x + 1) * seg) + ' ' + baseY;
+      }
+      g.innerHTML = '<svg viewBox="0 0 ' + VBW + ' ' + VBH + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '"/></svg>';
       var nb = Math.max(10, Math.min(28, Math.round(window.innerWidth / 56)));
       for (var i = 0; i < nb; i++) {
         var px = (i + 0.5) / nb;
